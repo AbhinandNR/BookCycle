@@ -1,0 +1,22 @@
+.centerWrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+  padding: 2rem 1rem;
+}
+
+.formCard {
+  width: 100%;
+  max-width: 640px;
+}
+
+.formTitle {
+  font-weight: 700;
+}
+
+.helperText {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
