@@ -139,7 +139,7 @@ A modern web application for buying, selling, and renting books. The platform pr
 ### Installation
 1. Clone the repository
    ```bash
-   git clone [repository-url]
+   git clone https://github.com/AbhinandNR/BookCycle.git
    cd project
    ```
 
@@ -165,6 +165,16 @@ A modern web application for buying, selling, and renting books. The platform pr
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Deployment (Vercel)
+
+This project is fully configured for deployment on Vercel. 
+
+1. Push your code to GitHub.
+2. Import the repository in Vercel.
+3. **Important:** In your Vercel project settings, set the **Root Directory** to `project`.
+4. Add the environment variables from your `.env.local` to Vercel's Environment Variables settings.
+5. Click **Deploy**.
 
 ## API Endpoints
 
@@ -206,12 +216,5 @@ A modern web application for buying, selling, and renting books. The platform pr
 - [ ] Add wishlist functionality
 - [ ] Set up automated testing
 
-## Screenshots
-*(Add your screenshots here)*
-
 ## License
-[Specify your license here]
-
----
-
-*Documentation generated on 2025-09-28*
+Distributed under the MIT License.
