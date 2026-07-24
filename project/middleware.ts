@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyToken } from './lib/auth';
+import { verifyTokenEdge } from './lib/edge-auth';
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const token = request.cookies.get('token')?.value;
   const { pathname } = request.nextUrl;
 
@@ -16,7 +16,7 @@ export function middleware(request: NextRequest) {
     }
     
     // If token exists, verify it
-    const decoded = verifyToken(token);
+    const decoded = await verifyTokenEdge(token);
     if (!decoded || !['admin', 'superadmin'].includes(decoded.role)) {
       const url = new URL('/admin/login', request.url);
       url.searchParams.set('error', 'AccessDenied');
@@ -40,7 +40,7 @@ export function middleware(request: NextRequest) {
   }
 
   if (token) {
-    const decoded = verifyToken(token);
+    const decoded = await verifyTokenEdge(token);
     if (!decoded && isProtectedRoute) {
       return NextResponse.redirect(new URL('/auth/login', request.url));
     }

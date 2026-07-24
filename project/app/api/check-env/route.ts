@@ -36,7 +36,7 @@ export async function GET() {
     return NextResponse.json({
       success: false,
       error: 'Error checking environment variables',
-      details: error.message
+      details: error instanceof Error ? error.message : String(error)
     }, { status: 500 });
   }
 }
