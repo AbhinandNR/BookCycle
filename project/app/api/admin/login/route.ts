@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { compare } from 'bcryptjs';
 import { signIn } from 'next-auth/react';
-import Admin from '../../../../../models/Admin';
-import User from '../../../../../models/User';
-import dbConnect from '../../../../../lib/mongodb';
+import Admin from '@/models/Admin';
+import User from '@/models/User';
+import dbConnect from '@/lib/mongodb';
 
 export async function POST(request: Request) {
   try {
