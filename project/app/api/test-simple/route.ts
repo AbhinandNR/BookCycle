@@ -17,7 +17,7 @@ export async function GET() {
     
     // Get database info
     const db = mongoose.connection.db;
-    const collections = await db.listCollections().toArray();
+    const collections = await db?.listCollections().toArray() || [];
     
     return NextResponse.json({
       success: true,

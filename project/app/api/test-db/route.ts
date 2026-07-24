@@ -11,7 +11,7 @@ const genreSchema = new mongoose.Schema({
 });
 
 // Check if the model exists before compiling it
-const Genre = mongoose.models.Genre || mongoose.model('Genre', genreSchema);
+const Genre = (mongoose.models.Genre as any) || mongoose.model<any>('Genre', genreSchema);
 
 export async function GET() {
   try {
@@ -31,7 +31,7 @@ export async function GET() {
       { 
         success: false,
         error: 'Failed to connect to database',
-        details: process.env.NODE_ENV === 'development' ? error.message : undefined
+        details: process.env.NODE_ENV === 'development' ? (error instanceof Error ? error.message : String(error)) : undefined
       },
       { status: 500 }
     );
